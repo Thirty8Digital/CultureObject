@@ -126,7 +126,8 @@ class Modes extends \CultureObject\Provider {
 
 	function parse_children( $attr, $fields, $parents = array() ) {
 		$seperator = '.';
-		if ( $attr->children() ) {
+		// An element with attributes (e.g. elementtype) but no child elements is a value, not a group.
+		if ( count( $attr->children() ) > 0 ) {
 			$parents[] = $this->append_elementtype( $attr );
 			foreach ( $attr->children() as $child ) {
 				$fields = $this->parse_children( $child, $fields, $parents );
